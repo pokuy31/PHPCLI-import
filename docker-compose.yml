@@ -1,0 +1,19 @@
+version: '3.8'
+
+services:
+  inventory-sync:
+    build: .
+    container_name: inventory-sync
+    volumes:
+      # Mount data directory for CSV files
+      - ./data:/app/data
+      # Mount output directory for exceptions
+      - ./out:/app/out
+      # Mount database directory (optional, for persistent SQLite DB)
+      - ./db:/app/db
+    environment:
+      # Set timezone (optional)
+      - TZ=UTC
+    # Override command - examples below
+    # command: php sync_inventory.php --csv=data/products_sample.csv --dsn="sqlite:/app/db/inventory.db"
+
